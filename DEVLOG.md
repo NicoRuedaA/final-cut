@@ -73,3 +73,11 @@ Source for the jam diary. Entry format and rules are in `AGENTS.md`. Newest entr
 - **Tools:** opencode, git, GitHub `gitignore` reference
 - **Result:** Done. Verified that `.atl/`, `*.key` and `*.log` are ignored while a hypothetical `.uproject` stays tracked. LFS is explicitly documented as a deferred decision at jam scale.
 - **Files:** `.gitignore`, `DEVLOG.md`
+
+## 2026-11-13 11:30 — SETUP.md rewritten for the Linux workstation
+- **Who:** opencode with the project owner
+- **What:** Rewrote `SETUP.md` for the actual machine instead of the generic macOS/Windows instructions: Omarchy/Arch on Wayland, RTX 4060, and the real disk layout. Replaced the launcher-based engine install with the Linux paths (prebuilt zip via `unreal-engine-bin`, or source build), replaced the third-party Unreal MCP step with UE 5.8's built-in MCP plugin, and added a launch section for Wayland and a known-gaps table.
+- **Why:** The original document assumed the Epic Games Launcher, Visual Studio and iClone, none of which exist on Linux. It also ignored that root only has 52 GB free while Unreal needs 60-190 GB.
+- **Tools:** opencode, `pacman`/`yay` package queries, `vulkaninfo`, `nvidia-smi`, Epic UE 5.8 documentation, ArchWiki UE5 page
+- **Result:** `dotnet-sdk` and `audacity` are the only missing system packages. Diversion now has a native Linux app, so version control is unblocked. The engine must be installed on `/mnt/active` or `/mnt/cold`; root does not fit it. Verified already-present: Claude Code 2.1.323, Node 26.13.1, Python 3.14.8, uv 0.13.8, Codex 0.168.0 with `image_generation`, opencode 2.2.7 with the OpenDesign provider.
+- **Files:** `SETUP.md`, `DEVLOG.md`
