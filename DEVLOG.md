@@ -65,3 +65,11 @@ Source for the jam diary. Entry format and rules are in `AGENTS.md`. Newest entr
 - **Tools:** git, GitHub CLI (`gh`)
 - **Result:** `origin/main` unchanged; the only local content was `.gitignore`, which now also ignores `.atl/` (local tool cache) and key files (`*.key`, `*.pem`). No conflicts, no secrets committed.
 - **Files:** `.gitignore`, `DEVLOG.md`
+
+## 2026-11-13 11:05 — Official-style UE5 .gitignore for the jam
+- **Who:** opencode with the project owner
+- **What:** Replaced the minimal `.gitignore` with a full Unreal Engine 5.8 ignore file derived from the official GitHub `UnrealEngine.gitignore`, extended with the project's secrets, tool-cache, asset-pipeline and language-tooling rules.
+- **Why:** The project is about to receive `.uproject`, `Content/`, `Config/` and `Source/` files; without engine-level ignores the repo would fill with `Binaries/`, `Intermediate/`, `Saved/` and `DerivedDataCache/` noise. Git LFS is deliberately left out for jam speed.
+- **Tools:** opencode, git, GitHub `gitignore` reference
+- **Result:** Done. Verified that `.atl/`, `*.key` and `*.log` are ignored while a hypothetical `.uproject` stays tracked. LFS is explicitly documented as a deferred decision at jam scale.
+- **Files:** `.gitignore`, `DEVLOG.md`
