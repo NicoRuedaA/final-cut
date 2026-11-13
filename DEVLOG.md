@@ -113,3 +113,11 @@ Source for the jam diary. Entry format and rules are in `AGENTS.md`. Newest entr
 - **Tools:** Chromium remote debugging on port 9333, a raw-WebSocket CDP client (`/tmp/cdpws.py`), `curl`
 - **Result:** Epic session confirmed via `epicgames.com/id/api/account` (account ID `d0de3e533bac45f8857f40da84bd9e18`, email `n***a@gmail.com`, country ES, ACTIVE). Download running at ~13 MB/s, 37.08 GB total, roughly 48 minutes. Signed URL expires one hour after issue, so the download must not be interrupted past that window; `curl -C -` resumes if it does.
 - **Files:** `DEVLOG.md`, `/mnt/cold/ue-download/Linux_Unreal_Engine_5.8.4.zip` (in progress)
+
+## 2026-11-13 11:45 — Unreal Engine 5.8.4 downloaded and running
+- **Who:** opencode
+- **What:** Finished the 37.08 GB download of `Linux_Unreal_Engine_5.8.4.zip`, verified the archive's central directory (299,959 entries, 76.9 GB uncompressed, 11 minutes at ~15.8 MB/s with no retries), extracted it to `/mnt/cold/UnrealEngine/UE_5.8` (73 GB on disk), and launched the editor twice: once headless with `-nullrhi -ExecCmds=Quit` to validate startup, then with the real Vulkan RHI.
+- **Why:** The jam needs a working editor before any project work can start. The signed S3 URL expired an hour after issue, so the download had to complete in one window.
+- **Tools:** `curl -C -`, `unzip`, Chromium CDP, `grim` + `tesseract` to confirm the GUI rendered
+- **Result:** `Engine/Build/Build.version` reports `5.8.4`, changelist `58902052`, branch `++UE5+Release-5.8`. `ldd` on `UnrealEditor-Cmd` shows zero missing libraries. The headless run completed a full asset-registry scan and exited 0. The GUI run initialises the Vulkan RHI against the RTX 4060 (driver 615.78.08, 8 GB, Vulkan 1.4) and renders the Project Browser; OCR of a screen capture confirms the Projects/News/Getting Started panes are visible.
+- **Files:** `/mnt/cold/UnrealEngine/UE_5.8/`, `/mnt/cold/ue-download/Linux_Unreal_Engine_5.8.4.zip`, `DEVLOG.md`
