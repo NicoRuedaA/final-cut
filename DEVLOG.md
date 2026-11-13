@@ -97,3 +97,11 @@ Source for the jam diary. Entry format and rules are in `AGENTS.md`. Newest entr
 - **Tools:** `pacman`, `dotnet --list-sdks`, `vulkaninfo`, `nvidia-smi`, `codex features list`
 - **Result:** Three blockers and three small gaps remain. Missing: Unreal Engine 5.8 itself, `dotnet-sdk`, and the Diversion CLI. Also missing: `audacity`, the five asset-pipeline API keys, `TOOLS_USED.md` and `concepts/PROMPTS.md`. Everything else — Claude Code, Codex with image generation, opencode with OpenDesign, Blender, Node, uv, git, LFS, the Vulkan/NVIDIA stack and 411 GB of free space — is ready. Note: ran `git lfs install`, which updated the global Git hooks; no LFS tracking rules were added to this repo.
 - **Files:** `DEVLOG.md`
+
+## 2026-11-13 12:20 — Installed what needs no browser or root
+- **Who:** opencode
+- **What:** Installed the .NET SDK 10.0.404 into `~/.dotnet`, the Diversion CLI (`dv` v1.6.1149) into `~/.diversion/bin`, and Audacity 4.0.2 as an AppImage into `~/Applications`. Added both PATH entries to `~/.bashrc` inside guarded blocks.
+- **Why:** The owner is on a terminal-only session without a browser and without passwordless sudo, so `pacman -S` was not available. These three have user-local install paths that need neither.
+- **Tools:** `dotnet-install.sh`, Diversion unix installer, Audacity AppImage from GitHub releases
+- **Result:** `dotnet --list-sdks` reports 10.0.404 and `dv version` reports v1.6.1149 in a fresh interactive shell. Audacity 4.0.2 runs (`--version` OK); its AppImage bundles an older `libpcre2` and prints a harmless "no version information available" warning on start. Unreal Engine itself is still missing and cannot be installed without the owner's Epic account and a browser. `dv login` also needs a browser once.
+- **Files:** `~/.dotnet/`, `~/.diversion/bin/dv`, `~/Applications/audacity.AppImage`, `~/.bashrc`, `DEVLOG.md`
