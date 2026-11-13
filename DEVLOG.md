@@ -81,3 +81,11 @@ Source for the jam diary. Entry format and rules are in `AGENTS.md`. Newest entr
 - **Tools:** opencode, `pacman`/`yay` package queries, `vulkaninfo`, `nvidia-smi`, Epic UE 5.8 documentation, ArchWiki UE5 page
 - **Result:** `dotnet-sdk` and `audacity` are the only missing system packages. Diversion now has a native Linux app, so version control is unblocked. The engine must be installed on `/mnt/active` or `/mnt/cold`; root does not fit it. Verified already-present: Claude Code 2.1.323, Node 26.13.1, Python 3.14.8, uv 0.13.8, Codex 0.168.0 with `image_generation`, opencode 2.2.7 with the OpenDesign provider.
 - **Files:** `SETUP.md`, `DEVLOG.md`
+
+## 2026-11-13 11:45 — Project folder moved to /mnt/cold
+- **Who:** opencode with the project owner
+- **What:** Copied the project from `/home/nico/work/gamejam` to `/mnt/cold/gamejam` and moved the opencode session there.
+- **Why:** Unreal needs 60-190 GB and the root filesystem only had 52 GB free; `/mnt/cold` has 411 GB, enough for the engine plus the project.
+- **Tools:** `cp -a`, opencode session move
+- **Result:** Copy verified byte-identical outside `.git`; git working tree clean on `main` tracking `origin/main` at `19d188a`. The original folder at `/home/nico/work/gamejam` is still present and was not deleted.
+- **Files:** `/mnt/cold/gamejam`, `DEVLOG.md`
