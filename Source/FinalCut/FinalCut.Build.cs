@@ -13,5 +13,17 @@ public class FinalCut : ModuleRules
 			"Engine",
 			"InputCore",
 		});
+
+		// AutomationTest.h lives behind this dependency; it is only pulled into
+		// test builds, never the shipped game.
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+			"FunctionalTesting",
+		});
+
+		if (Target.bBuildDeveloperTools || (Target.Configuration != UnrealTargetConfiguration.Shipping))
+		{
+			PrivateDependencyModuleNames.Add("AutomationController");
+		}
 	}
 }
