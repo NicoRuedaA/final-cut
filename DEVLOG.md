@@ -89,3 +89,11 @@ Source for the jam diary. Entry format and rules are in `AGENTS.md`. Newest entr
 - **Tools:** `cp -a`, opencode session move
 - **Result:** Copy verified byte-identical outside `.git`; git working tree clean on `main` tracking `origin/main` at `19d188a`. The original folder at `/home/nico/work/gamejam` is still present and was not deleted.
 - **Files:** `/mnt/cold/gamejam`, `DEVLOG.md`
+
+## 2026-11-13 12:00 — Readiness audit after the session restart
+- **Who:** opencode
+- **What:** Audited the moved project against `SETUP.md`: system packages, agent tooling, GPU/Vulkan stack, credentials and the repo files `AGENTS.md` requires.
+- **Why:** The session was restarted in `/mnt/cold/gamejam` and the owner asked what is still missing before work can start.
+- **Tools:** `pacman`, `dotnet --list-sdks`, `vulkaninfo`, `nvidia-smi`, `codex features list`
+- **Result:** Three blockers and three small gaps remain. Missing: Unreal Engine 5.8 itself, `dotnet-sdk`, and the Diversion CLI. Also missing: `audacity`, the five asset-pipeline API keys, `TOOLS_USED.md` and `concepts/PROMPTS.md`. Everything else — Claude Code, Codex with image generation, opencode with OpenDesign, Blender, Node, uv, git, LFS, the Vulkan/NVIDIA stack and 411 GB of free space — is ready. Note: ran `git lfs install`, which updated the global Git hooks; no LFS tracking rules were added to this repo.
+- **Files:** `DEVLOG.md`
