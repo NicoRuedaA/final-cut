@@ -49,3 +49,11 @@ Source for the jam diary. Entry format and rules are in `AGENTS.md`. Newest entr
 - **Tools:** Claude Code
 - **Result:** Documented. The DeepSeek provider configuration inside opencode was not checked.
 - **Files:** `AGENTS.md`, `SETUP.md`, `DEVLOG.md`
+
+## 2026-11-13 — Repository created on GitHub
+- **Who:** opencode with the project owner
+- **What:** Initialised git in the project folder with `main` as the default branch, committed the five existing docs, and created the private GitHub repository `NicoRuedaA/final-cut` with `origin` pointing to it.
+- **Why:** The folder was not under version control and the jam work needs a private remote before assets, concepts and code start landing.
+- **Tools:** git 2.50.1, GitHub CLI (`gh`) authenticated as `NicoRuedaA`
+- **Result:** Done. Private repo at https://github.com/NicoRuedaA/final-cut, first commit `ef03c35` pushed and `main` tracking `origin/main`.
+- **Files:** `.git/`, `.gitignore` (none yet), `DEVLOG.md`
