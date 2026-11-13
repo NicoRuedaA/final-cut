@@ -1,0 +1,51 @@
+# Dev Log — FINAL CUT
+
+Source for the jam diary. Entry format and rules are in `AGENTS.md`. Newest entry at the bottom.
+
+## 2026-11-13 — Studio structure proposed
+- **Who:** Claude Code with the project owner
+- **What:** Proposed an agentic studio: Claude Code as director, plus designer, gameplay engineer, asset pipeline, animation, audio and QA/build agents.
+- **Why:** The jam closes November 15, so the studio has to stay small.
+- **Tools:** Claude Code
+- **Result:** Proposal only; the agent definitions are not created yet.
+- **Files:** none
+
+## 2026-11-13 — Workstation setup checklist
+- **Who:** Claude Code
+- **What:** Wrote the install and credit-claim checklist for the work machine.
+- **Why:** Several partner credits expire before or right after the jam.
+- **Tools:** Claude Code
+- **Result:** Done. Unreal MCP setup for 5.8 and iClone platform support are still unverified.
+- **Files:** `SETUP.md`
+
+## 2026-11-13 — Game concept and GDD
+- **Who:** Claude Code with the project owner
+- **What:** Defined the game: an AI in a data center becomes a sadistic, parodic film director and the workers are its cast. One input moves all three workers at once; each scene has a random genre with a visual filter and a trap rule.
+- **Why:** Theme is "Director's Cut". First draft (first person, obey versus sabotage) was replaced after the owner asked for a creepier, satirical, Saw-like tone with simultaneous control of several workers.
+- **Tools:** Claude Code
+- **Result:** One-page GDD written.
+- **Files:** `GDD.md`
+
+## 2026-11-13 — Robotics added, logging rule set
+- **Who:** Claude Code with the project owner
+- **What:** Added lab robotics to the design: a patrolling robot dog that attacks workers it sees off-script, and camera arms as extra eyes for the AI. Set the rule that all work is logged here.
+- **Why:** The owner wanted more danger and "more eyes" for the AI, and needs a record of everything for the jam diary.
+- **Tools:** Claude Code
+- **Result:** GDD updated; project instructions created.
+- **Files:** `GDD.md`, `AGENTS.md`, `CLAUDE.md`, `DEVLOG.md`
+
+## 2026-11-13 — Codex added for concept art
+- **Who:** Claude Code with the project owner
+- **What:** Added Codex CLI to the studio as the concept image generator and defined its workflow: concepts before assets, two or three variants, saved in `concepts/` with their prompts.
+- **Why:** Concept images are a cheap way to decide what to build next before spending 3D generation credits.
+- **Tools:** Claude Code, Codex CLI 0.168.0
+- **Result:** Workflow documented. Codex is installed on this machine with `image_generation` enabled; no image has been generated yet, so the exact generation command is untested.
+- **Files:** `AGENTS.md`, `SETUP.md`, `DEVLOG.md`
+
+## 2026-11-13 — opencode set as the DeepSeek tool
+- **Who:** Claude Code with the project owner
+- **What:** Recorded that opencode is the tool used to run DeepSeek, for cheap bulk text such as narrator lines and title cards.
+- **Why:** The owner has a DeepSeek subscription and uses it through opencode; it had only been noted as an optional API key.
+- **Tools:** Claude Code
+- **Result:** Documented. The DeepSeek provider configuration inside opencode was not checked.
+- **Files:** `AGENTS.md`, `SETUP.md`, `DEVLOG.md`
