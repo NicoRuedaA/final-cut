@@ -57,3 +57,11 @@ Source for the jam diary. Entry format and rules are in `AGENTS.md`. Newest entr
 - **Tools:** git 2.50.1, GitHub CLI (`gh`) authenticated as `NicoRuedaA`
 - **Result:** Done. Private repo at https://github.com/NicoRuedaA/final-cut, first commit `ef03c35` pushed and `main` tracking `origin/main`.
 - **Files:** `.git/`, `.gitignore` (none yet), `DEVLOG.md`
+
+## 2026-11-13 10:45 — Local folder re-synced with the remote
+- **Who:** opencode (subagent) with the project owner
+- **What:** Re-initialised git in `/home/nico/work/gamejam`, added `origin`, fetched and fast-forwarded onto `origin/main`, and committed the folder's local `.gitignore`.
+- **Why:** The folder had lost its git metadata while keeping local files that needed to survive, so the local and remote states had to be merged instead of overwritten.
+- **Tools:** git, GitHub CLI (`gh`)
+- **Result:** `origin/main` unchanged; the only local content was `.gitignore`, which now also ignores `.atl/` (local tool cache) and key files (`*.key`, `*.pem`). No conflicts, no secrets committed.
+- **Files:** `.gitignore`, `DEVLOG.md`

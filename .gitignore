@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+meshy_output/
+
+# Local tool caches and agent registries, never part of the project
+.atl/
+
+# Credentials and key files, never commit them
+*.key
+*.pem
