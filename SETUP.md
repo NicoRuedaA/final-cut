@@ -33,38 +33,41 @@ need an Epic account.
 - [ ] **[REQ] Epic account + GitHub link** — log in at unrealengine.com, then link your GitHub account so you
       are invited to the private `EpicGames/UnrealEngine` repo. Required even for the prebuilt zip download page.
 
-- [ ] **[REQ] Unreal Engine 5.8**, one of:
+- [x] **[REQ] Unreal Engine 5.8 — installed.** Prebuilt binary at `/mnt/cold/UnrealEngine/UE_5.8`,
+      version **5.8.4**, changelist `58902052`, branch `++UE5+Release-5.8`, 73 GB on disk. It came from
+      `Linux_Unreal_Engine_5.8.4.zip` (37.08 GB) on the authenticated
+      https://www.unrealengine.com/en-US/linux page. The zip was deleted after extraction; only the
+      installed tree remains.
 
-      **Option A — prebuilt binary (recommended, ~1-2 h).**
-      Download `Linux_Unreal_Engine_5.8.x.zip` (~25 GB) from https://www.unrealengine.com/en-US/linux while
-      logged in. Then install it with the AUR package, which handles dependencies, desktop entry and MIME types:
+      The engine is registered in `~/.config/Epic/UnrealEngine/Install.ini`, so the Project Browser and
+      UnrealBuildTool find it without any environment variable:
 
-      ```bash
-      yay -S unreal-engine-bin      # expects the zip in the build directory; it prints the path
+      ```ini
+      [Installations]
+      UE_5.8=/mnt/cold/UnrealEngine/UE_5.8
       ```
 
-      The package is flagged out-of-date upstream (5.8.2) but still installs 5.8.x correctly. If you prefer
-      no AUR package, unzip anywhere and run `Engine/Binaries/Linux/UnrealEditor` directly — you then own
-      every missing library yourself.
+      `ln -sfn /mnt/cold/UnrealEngine/UE_5.8` to a stable path such as `/opt/unreal-engine` if another tool
+      expects one, but nothing in this repo needs it — `UE_ROOT` covers it.
 
-      **Option B — compile from source (~5-6 h on this CPU).**
+      A source build is only needed for consoles or NvRTX. For a jam it is not worth the five hours.
 
-      ```bash
-      yay -S unreal-engine-src-5.8   # 5.8.4, pulls the toolchain and builds
-      ```
+- [x] **[REQ] C++ toolchain.** Unreal ships its own clang 20.1.8 at
+      `Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v26_clang-20.1.8-rockylinux8`, and
+      UnrealBuildTool uses it automatically. The system clang 23 is **not** used for engine or project code,
+      so leave it alone. `cmake`, `ninja`, `lld` and `llvm` are already present.
 
-      A source build is what you need for consoles and for NvRTX; for a jam it is usually not worth the hours.
-
-- [ ] **[REQ] C++ toolchain.** Unreal bundles its own clang for Linux (5.8 targets clang 20.1.8 in
-      `Engine/Config/Linux/Linux_SDK.json`) and `Setup.sh` downloads it. Your system clang 23 is **not** used
-      to build the engine, so leave it alone. What you do need:
+      UnrealBuildTool needs a .NET SDK, and this machine has no passwordless sudo, so the SDK lives in the
+      user's home instead of a pacman package:
 
       ```bash
-      sudo pacman -S --needed base-devel cmake ninja dotnet-sdk
+      curl -sSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+      bash /tmp/dotnet-install.sh --channel 10.0 --install-dir "$HOME/.dotnet"
       ```
 
-      `dotnet-sdk` is currently **missing** (only `dotnet-runtime` is installed). UnrealBuildTool will not run
-      without it. `base-devel`, `cmake`, `ninja`, `clang`, `lld` and `llvm` are already present.
+      Unreal's `SetupEnvironment.sh` prefers the SDK bundled inside the engine
+      (`Engine/Binaries/ThirdParty/DotNet/10.0/linux-x64`) and only falls back to `$PATH`, so the install
+      above is a convenience for standalone `dotnet` work, not a hard requirement for building.
 
 - [ ] **[REQ] Vulkan + NVIDIA runtime.** Already satisfied: `nvidia-utils` 615.78.08,
       `vulkan-icd-loader`, `libglvnd`, `lib32-nvidia-utils`, `lib32-vulkan-icd-loader`. `vulkaninfo` reports
@@ -184,39 +187,87 @@ Set them for Hyprland sessions in `~/.config/hypr/envs.conf` or a sourced secret
 them too. The variable names are a convention for this studio; each provider's own SDK may expect a different
 name.
 
-## 7. Launching the editor on Wayland
+## 7. Running the engine without a window
 
-Unreal 5.8 runs on Wayland but prefers X11 for some editor panels. If you get a blank window, a crash on start
-or broken input:
+The jam is agent-driven, so the editor must work while nobody is looking at a screen. `tools/ue.sh` wraps
+every headless path; each command below runs with no display at all (`DISPLAY` and `WAYLAND_DISPLAY` unset,
+`-nullrhi`, `-nosound`).
 
 ```bash
-# Force the X11 backend through XWayland
-SDL_VIDEODRIVER=x11 /opt/unreal-engine/Engine/Binaries/Linux/UnrealEditor
+./tools/ue.sh info                        # engine + project + toolchain status
+./tools/ue.sh build-editor                # compile C++ into the editor target
+./tools/ue.sh build-game                  # compile the standalone game target
+./tools/ue.sh python Scripts/probe.py     # run Python inside the engine, headless
+./tools/ue.sh cmd ResavePackages          # run any engine commandlet
+./tools/ue.sh cook Linux                  # cook, stage, pak and archive to Build/Linux
+./tools/ue.sh run                         # launch the built game binary headless
+./tools/ue.sh logs                        # tail the newest project log
+./tools/ue.sh editor                      # the GUI editor, only when a human is present
+```
 
-# Or, in a source build
-SDL_VIDEODRIVER=x11 /path/to/UnrealEngine/Engine/Binaries/Linux/UnrealEditor
+What was verified end to end on this machine:
+
+| Capability | Evidence |
+|---|---|
+| Compile editor target | `Result: Succeeded`, 5 actions, 24 s |
+| Compile game target | `Result: Succeeded`, 43 s, 285 MB binary |
+| Python inside the engine | returns engine version, project dir, asset lists as JSON |
+| Create and load a level | `L_DataCenter` created, reloaded, world name matches |
+| Cook + stage + pak | 1.1 GB in `Build/Linux`, 11 MB pak, zero `Error:` lines |
+| Run the packaged build | `Engine is initialized`, exits 0 |
+| Run with no display at all | same results with `DISPLAY` and `WAYLAND_DISPLAY` unset |
+
+Two things that bite on this distro and are already fixed:
+
+- **`~/.local/bin/env` shadowed GNU `env`.** A weak shell script with that name sat earlier in `PATH` than
+  `/usr/bin/env`, so every `env FOO=bar command` silently ran nothing. Unreal's AutomationTool uses `env`
+  to launch subprocesses, so `cook` failed at the staging step with a `Win32Exception ... Permission denied`.
+  Renamed to `env.broken-shim`; do not restore it.
+- **First cook populates the Zen store.** It looks frozen for several minutes while the asset registry and
+  shader caches are built. Do not kill it. A cold cook of an almost empty project still takes ~9 minutes.
+
+### Launching the GUI editor on Wayland
+
+Unreal 5.8 runs on Wayland but prefers X11 for some editor panels. If you get a blank window, a crash on
+start or broken input:
+
+```bash
+SDL_VIDEODRIVER=x11 /mnt/cold/UnrealEngine/UE_5.8/Engine/Binaries/Linux/UnrealEditor
 ```
 
 Keep the discrete GPU selected (`prime-run` is not installed; this box is NVIDIA-primary, not PRIME offload).
 First launch is slow — shader compilation and DDC population can take 10+ minutes and looks like a hang.
 
+### Editor language server
+
+`compile_commands.json` is generated by UBT and symlinked into the project root for `clangd`:
+
+```bash
+./tools/ue.sh build-editor -Mode=GenerateClangDatabase
+```
+
+The file is git-ignored because it contains absolute paths. Regenerate it after changing module
+dependencies. `clangd` and `nvim` are installed; `gdb` is available for the editor and game binaries.
+
 ## 8. Final check
 
-- [ ] `dotnet-sdk` and `audacity` are installed (`dotnet --list-sdks` shows an SDK, not only a runtime)
-- [ ] Unreal opens a blank C++ project and compiles it
+- [x] Unreal Engine 5.8.4 installed at `/mnt/cold/UnrealEngine/UE_5.8` and registered in `Install.ini`
+- [x] The project compiles both targets and opens headless with no display
+- [x] A level was created, saved, reloaded and cooked into a pak
 - [ ] Claude Code lists the Unreal MCP server as connected and can read the open level
-      (`/mcp` inside Claude Code should show `unreal-mcp` connected)
+      (`/mcp` inside Claude Code should show `unreal-mcp` connected) — the editor must be running for this
 - [ ] One generated mesh goes end to end: Rodin → Blender → Unreal
-- [ ] `dv version` works and `dv login` succeeded; a first commit reaches Diversion
+- [ ] `dv login` succeeded and a first commit reaches Diversion
 - [ ] `TOOLS_USED.md` exists in the project; every tool used gets logged there for the submission form
 
 ## 9. Known gaps on this machine
 
 | Item | Status | Action |
 |---|---|---|
-| Free space on `/` | 52 GB — too small for Unreal | install the engine onto `/mnt/active` or `/mnt/cold` |
-| `dotnet-sdk` | missing | `sudo pacman -S dotnet-sdk` |
-| `audacity` | missing | `sudo pacman -S audacity` |
-| Diversion | not installed | CLI via `get.diversion.dev`, then `dv login` |
+| Free space on `/` | 52 GB — too small for Unreal | solved: engine lives on `/mnt/cold` |
+| `dotnet-sdk` | user-local SDK 10.0.404 in `~/.dotnet` | works; no pacman package needed |
+| `audacity` | AppImage 4.0.2 in `~/Applications` | launches, prints a harmless libpcre2 warning |
+| Diversion | CLI installed, **not signed in** | `dv login` needs one browser round-trip |
+| Unreal MCP | not enabled yet | needs the GUI editor once: Plugins → enable, then Auto Start Server |
 | API keys (§6) | none set | claim credits first, then export the keys |
 | Port 8000 | used by local MCP servers on some setups | move Unreal MCP to another port if it collides |
